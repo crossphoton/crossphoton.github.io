@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aditya Agrawal · @crossphoton</title>
+    <meta name="description" content="Projects by Aditya Agrawal: web apps, backend services, developer tools and automation.">
+    <meta property="og:title" content="Aditya Agrawal · @crossphoton">
+    <meta property="og:description" content="Things I have built, with the story behind each one.">
+    <meta property="og:image" content="/img/cp-backdrop.png">
+    <link rel="icon" href="/img/cp-logo-round.png" type="image/png">
+    <script>
+        try {
+            const savedTheme = localStorage.getItem("cp-theme");
+            if (savedTheme === "light" || savedTheme === "dark") {
+                document.documentElement.dataset.theme = savedTheme;
+            } else if (matchMedia("(prefers-color-scheme: light)").matches) {
+                document.documentElement.dataset.theme = "light";
+            }
+            if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
+                document.documentElement.classList.add("motion-ready");
+            }
+        } catch (_) {}
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Google+Sans+Code:wght@400;500;700&family=Inter:wght@400;500;600&family=Newsreader:ital,wght@1,400;1,500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/style.css">
+    <link rel="stylesheet" href="/motion.css">
+</head>
+<body>
+    <div class="scroll-progress" aria-hidden="true"><span></span></div>
+    <header class="site-header">
+        <a class="brand" href="#top" aria-label="CrossPhoton, back to top">
+            <img src="/img/cp-logo-round.png" alt="" width="30" height="30">
+            <span>CROSSPHOTON</span>
+        </a>
+        <nav class="hud-nav" aria-label="Main navigation">
+            <a href="#projects">Projects</a>
+            <a href="#updates">Updates</a>
+            <a href="https://crossphoton.github.io/cdn/CV.pdf" target="_blank" rel="noopener">Resume ↗</a>
+            <button id="theme-toggle" class="theme-toggle" type="button" aria-label="Switch to light theme">Light</button>
+        </nav>
+    </header>
+
+    <main>
+        <section class="hero" id="top">
+            <canvas id="light-canvas" aria-hidden="true"></canvas>
+            <div class="pointer-aura" aria-hidden="true"></div>
+            <div class="hero-orbits" aria-hidden="true"><span></span><span></span><span></span></div>
+            <span class="hero-count" aria-hidden="true"><strong>090</strong></span>
+
+            <div class="hero-content">
+                <p class="eyebrow"><span class="status-dot"></span>Aditya Agrawal · Software developer</p>
+                <h1>
+                    <span class="hero-line"><span>I build tools,</span></span>
+                    <span class="hero-line"><span><em>services</em> and small</span></span>
+                    <span class="hero-line"><span>things that work.</span></span>
+                </h1>
+                <p class="lede">Thirteen projects, from browser security and GPU experiments to deployment bots. Pick one to see the problem, how it works and what is inside.</p>
+                <div class="hero-actions">
+                    <a class="primary-link" href="#projects">Explore projects <span aria-hidden="true">↓</span></a>
+                    <a class="text-link" href="https://instagram.com/crossphoton" target="_blank" rel="noopener">@crossphoton ↗</a>
+                </div>
+            </div>
+
+            <div class="hero-status" aria-hidden="true">
+                <span id="canvas-status">MOVE TO BEND LIGHT</span>
+                <span class="hero-status-side">CLICK FOR A PULSE</span>
+            </div>
+            <a class="scroll-indicator" href="#projects"><span class="scroll-dot"></span>SCROLL</a>
+        </section>
+
+        <div class="ticker" aria-hidden="true">
+            <div class="ticker-track">
+                <span class="ticker-group">CUDA · C++ · GO · PYTHON · JAVASCRIPT · GRPC · PYTORCH · CONCURRENCY ·&nbsp;</span>
+                <span class="ticker-group">CUDA · C++ · GO · PYTHON · JAVASCRIPT · GRPC · PYTORCH · CONCURRENCY ·&nbsp;</span>
+            </div>
+        </div>
+
+        <div id="projects" class="projects">
+            <nav id="project-rail" class="project-rail" aria-label="Project index"><span class="rail-title" aria-hidden="true">INDEX</span></nav>
+            <div id="project-pages"></div>
+            <noscript><p class="noscript-note">Enable JavaScript to read the project pages, or visit <a href="https://github.com/crossphoton">GitHub</a>.</p></noscript>
+        </div>
+
+        <section id="updates" class="updates" aria-labelledby="updates-title">
+            <div>
+                <p class="section-index">OCCASIONAL UPDATES</p>
+                <h2 id="updates-title">New projects.<br>No noise.</h2>
+            </div>
+            <div class="signup-panel">
+                <p class="signup-copy">Join the email list for new projects and notes from the workbench. Categories can come later; your address stays just an address for now.</p>
+                <form id="signup-form" action="https://formsubmit.co/crossphoton@gmail.com" method="POST">
+                    <input type="hidden" name="_subject" value="New CrossPhoton email-list signup">
+                    <input type="hidden" name="_template" value="table">
+                    <input type="text" name="_honey" class="hp-field" tabindex="-1" autocomplete="off" aria-hidden="true">
+                    <label for="signup-email">Email address</label>
+                    <div class="signup-row">
+                        <input id="signup-email" name="email" type="email" autocomplete="email" placeholder="you@example.com" required>
+                        <button type="submit">Join the list <span aria-hidden="true">↗</span></button>
+                    </div>
+                    <label class="consent-row" for="signup-consent">
+                        <input id="signup-consent" name="consent" type="checkbox" value="yes" required>
+                        <span>Email me about new work. No spam, and I can opt out later.</span>
+                    </label>
+                    <p id="signup-status" class="signup-status" role="status" aria-live="polite"></p>
+                    <p class="signup-note">Form delivery by <a href="https://formsubmit.co/" target="_blank" rel="noopener">FormSubmit</a>. No account is needed to run it.</p>
+                </form>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <p class="footer-title">Have an idea? Let’s talk.</p>
+        <a class="footer-email" href="mailto:crossphoton@gmail.com">crossphoton@gmail.com ↗</a>
+        <div class="footer-links">
+            <a href="https://crossphoton.github.io/cdn/CV.pdf" target="_blank" rel="noopener">Resume</a>
+            <a href="https://github.com/crossphoton" target="_blank" rel="noopener">GitHub</a>
+            <a href="https://linkedin.com/in/crossphoton" target="_blank" rel="noopener">LinkedIn</a>
+            <a href="https://twitter.com/cross_photon" target="_blank" rel="noopener">Twitter</a>
+            <a href="https://leetcode.com/crossphoton" target="_blank" rel="noopener">LeetCode</a>
+        </div>
+        <p class="footer-meta">Built with vanilla HTML, CSS and JavaScript.</p>
+    </footer>
+
+    <script src="/script.js"></script>
+    <script src="/motion.js"></script>
+</body>
+</html>
